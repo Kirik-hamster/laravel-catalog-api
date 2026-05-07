@@ -23,8 +23,18 @@ REST API для каталога товаров с фильтрацией, па�
    ```bash
    ./vendor/bin/sail artisan migrate
    ```
+6. Запустить генерацию тестовых данных (опционально):
+   ```bash
+   ./vendor/bin/sail artisan db:seed
+   ```
 
-## API Endpoints
+## Тестирование
+Для запуска тестов (включая проверку кэширования в Redis) выполните:
+    ```bash
+    ./vendor/bin/sail test
+    ```
+
+## Эндпоинты
 - `GET /api/products` — Список товаров (фильтры, пагинация, кэш).
 - `POST /api/products` — Создание товара.
 - `PUT /api/products/{id}` — Обновление товара.
@@ -34,3 +44,4 @@ REST API для каталога товаров с фильтрацией, па�
 - PHP 8.4 / Laravel 13
 - MySQL 8.0
 - Redis (для кэширования)
+- Architecture: Service Layer (ProductService)

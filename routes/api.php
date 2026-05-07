@@ -1,9 +1,16 @@
 <?php
+
+use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ProductController;
 use Illuminate\Support\Facades\Route;
 
+// Публичный роут (доступен всем)
 Route::get('/products', [ProductController::class, 'index']);
 
-// Пока без аутентификации, чтобы ты мог проверить в браузере. 
-// Когда проверишь — обернешь в middleware('auth:sanctum')
-Route::apiResource('products', ProductController::class)->except('index');
+// Роут для получения токена (чтобы можно было потестить)
+Route::post('/login', [AuthController::class, 'login']);
+
+// Защищенные роуты
+Route::middleware('auth:sanctum')->group(function () {
+    Route::apiResource('products', ProductController::class)->except('index');
+});
