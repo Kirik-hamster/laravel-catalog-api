@@ -15,7 +15,11 @@ REST API для каталога товаров с фильтрацией, па�
    ```bash
    ./vendor/bin/sail up -d
    ```
-4. Выполните миграции:
+4. Сгенерировать ключ приложения:   
+    ```bash
+    ./vendor/bin/sail artisan key:generate
+    ```   
+5. Выполните миграции:
    ```bash
    ./vendor/bin/sail artisan migrate
    ```
